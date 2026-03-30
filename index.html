@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futuros Binance — Manual Avanzado</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06070d;
+  --s1: #0d0e1a;
+  --s2: #12142a;
+  --s3: #1a1c35;
+  --border: #1e2040;
+  --border2: #2a2d55;
+  --accent: #7c6bff;
+  --accent2: #00d4aa;
+  --gold: #f5c842;
+  --red: #ff4d6a;
+  --green: #00d4aa;
+  --blue: #4d9fff;
+  --text: #e2e4f0;
+  --muted: #6870a0;
+  --muted2: #9098c8;
+  --mono: 'IBM Plex Mono', monospace;
+  --display: 'Plus Jakarta Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--display);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ─── LAYOUT ─── */
+.app { display: flex; min-height: 100vh; }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--s1);
+  border-right: 1px solid var(--border);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border2) transparent;
+}
+
+.sidebar-header {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.sidebar-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.sidebar-nav { padding: 12px 0; }
+
+.nav-group { margin-bottom: 4px; }
+
+.nav-group-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 12px 20px 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted2);
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+  text-decoration: none;
+  background: none;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-item:hover { color: var(--text); background: var(--s2); }
+
+.nav-item.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: rgba(124,107,255,0.08);
+}
+
+.nav-item .icon { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0; }
+
+/* ─── MAIN ─── */
+.main {
+  flex: 1;
+  overflow-y: auto;
+  height: 100vh;
+}
+
+/* ─── SECTIONS ─── */
+.section { display: none; padding: 0; }
+.section.active { display: block; }
+
+.section-hero {
+  padding: 40px 48px 32px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--s1) 0%, var(--bg) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-hero::after {
+  content: attr(data-num);
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--mono);
+  font-size: 100px;
+  font-weight: 600;
+  color: rgba(124,107,255,0.06);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.section-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-tag::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.section-hero h2 {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.section-hero p {
+  font-size: 14px;
+  color: var(--muted2);
+  max-width: 600px;
+}
+
+/* ─── CONTENT AREA ─── */
+.content { padding: 32px 48px; max-width: 900px; }
+
+/* ─── BLOCKS ─── */
+.block { margin-bottom: 28px; }
+
+.block-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+
+.block-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+p { font-size: 14px; color: var(--muted2); line-height: 1.75; margin-bottom: 10px; }
+p:last-child { margin-bottom: 0; }
+p strong { color: var(--text); font-weight: 600; }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+}
+
+.card.accent-left { border-left: 3px solid var(--accent); }
+.card.green-left { border-left: 3px solid var(--green); }
+.card.red-left { border-left: 3px solid var(--red); }
+.card.gold-left { border-left: 3px solid var(--gold); }
+
+/* ─── DECISION TREE ─── */
+.decision-tree { display: flex; flex-direction: column; gap: 0; }
+
+.dt-node {
+  position: relative;
+  padding-left: 36px;
+  margin-bottom: 0;
+}
+
+.dt-node::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 32px;
+  bottom: 0;
+  width: 1px;
+  background: var(--border2);
+}
+
+.dt-node:last-child::before { display: none; }
+
+.dt-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+}
+
+.dt-header::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 1px;
+  background: var(--border2);
+}
+
+.dt-node:first-child .dt-header::before { display: none; }
+
+.dt-header:hover { border-color: var(--accent); background: var(--s3); }
+.dt-header.open { border-color: var(--accent); background: var(--s3); }
+
+.dt-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--s3);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.dt-question { flex: 1; }
+.dt-question h4 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.dt-question p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+.dt-arrow {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 6px;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.dt-header.open .dt-arrow { transform: rotate(90deg); }
+
+.dt-body {
+  display: none;
+  padding: 0 0 16px 0;
+}
+
+.dt-body.open { display: block; }
+
+.dt-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0 4px 16px;
+}
+
+.dt-option {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+
+.dt-option .opt-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.opt-label.green { color: var(--green); }
+.opt-label.red { color: var(--red); }
+.opt-label.blue { color: var(--blue); }
+.opt-label.gold { color: var(--gold); }
+.opt-label.accent { color: var(--accent); }
+
+.dt-option p { font-size: 12px; margin: 0; color: var(--muted2); }
+
+/* ─── STEP LIST ─── */
+.steps { display: flex; flex-direction: column; gap: 10px; }
+
+.step {
+  display: flex;
+  gap: 14px;
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  transition: border-color 0.15s;
+}
+
+.step:hover { border-color: var(--border2); }
+
+.step-marker {
+  width: 28px;
+  height: 28px;
+  background: rgba(124,107,255,0.12);
+  border: 1px solid rgba(124,107,255,0.3);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-content h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.step-content p { font-size: 13px; margin: 0; }
+
+/* ─── BUTTON REFERENCE ─── */
+.btn-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--s3);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text);
+  white-space: nowrap;
+  margin: 2px;
+}
+
+.btn-ref.green { border-color: rgba(0,212,170,0.4); color: var(--green); background: rgba(0,212,170,0.08); }
+.btn-ref.red { border-color: rgba(255,77,106,0.4); color: var(--red); background: rgba(255,77,106,0.08); }
+.btn-ref.gold { border-color: rgba(245,200,66,0.4); color: var(--gold); background: rgba(245,200,66,0.08); }
+.btn-ref.accent { border-color: rgba(124,107,255,0.4); color: var(--accent); background: rgba(124,107,255,0.08); }
+
+/* ─── CALLOUTS ─── */
+.callout {
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.callout.tip { background: rgba(0,212,170,0.07); border: 1px solid rgba(0,212,170,0.2); color: #80ffe8; }
+.callout.warn { background: rgba(245,200,66,0.07); border: 1px solid rgba(245,200,66,0.2); color: #f5d060; }
+.callout.danger { background: rgba(255,77,106,0.07); border: 1px solid rgba(255,77,106,0.2); color: #ff8fa0; }
+.callout.info { background: rgba(77,159,255,0.07); border: 1px solid rgba(77,159,255,0.2); color: #90c8ff; }
+
+.callout b { display: block; font-weight: 700; margin-bottom: 3px; }
+
+/* ─── TABLE ─── */
+.tbl-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); margin: 14px 0; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 400px; }
+
+th {
+  background: var(--s2);
+  padding: 10px 14px;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--muted2);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+td.hi { color: var(--text); font-weight: 600; }
+td.g { color: var(--green); font-weight: 600; }
+td.r { color: var(--red); font-weight: 600; }
+td.y { color: var(--gold); font-weight: 600; }
+td.b { color: var(--accent); font-weight: 600; }
+
+/* ─── FORMULA ─── */
+.formula {
+  background: var(--s2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  margin: 10px 0;
+  line-height: 2;
+}
+
+.formula .cmt { color: var(--muted); font-size: 11px; }
+.formula .ex { color: var(--green); font-size: 11px; }
+
+/* ─── INDICATOR CARDS ─── */
+.indicator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+@media(max-width:700px){ .indicator-grid { grid-template-columns: 1fr; } }
+
+.ind-card {
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.ind-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.ind-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.ind-card p { font-size: 12px; margin-bottom: 6px; }
+
+.ind-signal {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.sig-row {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  font-family: var(--mono);
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: var(--s3);
+}
+
+.sig-row .sig-label { color: var(--muted); flex-shrink: 0; }
+.sig-row .sig-val { color: var(--text); }
+.sig-row.bull .sig-val { color: var(--green); }
+.sig-row.bear .sig-val { color: var(--red); }
+.sig-row.neut .sig-val { color: var(--gold); }
+
+/* ─── SCENARIO BOX ─── */
+.scenario {
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.scenario-header {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.scenario-header.long-h { background: rgba(0,212,170,0.08); border-bottom: 1px solid rgba(0,212,170,0.15); }
+.scenario-header.short-h { background: rgba(255,77,106,0.08); border-bottom: 1px solid rgba(255,77,106,0.15); }
+.scenario-header.wait-h { background: rgba(245,200,66,0.08); border-bottom: 1px solid rgba(245,200,66,0.15); }
+
+.scenario-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+.badge-long { background: rgba(0,212,170,0.15); color: var(--green); }
+.badge-short { background: rgba(255,77,106,0.15); color: var(--red); }
+.badge-wait { background: rgba(245,200,66,0.15); color: var(--gold); }
+
+.scenario-header h4 { font-size: 14px; font-weight: 600; flex: 1; }
+.scenario-toggle { font-size: 12px; color: var(--muted); transition: transform 0.2s; }
+.scenario-header.open .scenario-toggle { transform: rotate(90deg); }
+
+.scenario-body { display: none; padding: 16px; }
+.scenario-body.open { display: block; }
+
+/* ─── CHECKLIST ─── */
+.cl { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+
+.cl li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 13px;
+  color: var(--muted2);
+  user-select: none;
+}
+
+.cl li:hover { border-color: var(--border2); }
+.cl li.done { border-color: rgba(0,212,170,0.2); }
+.cl li.done span { text-decoration: line-through; opacity: 0.5; }
+
+.cb {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border2);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.15s;
+}
+
+.cl li.done .cb { background: var(--green); border-color: var(--green); color: #000; }
+
+.prog-bar { height: 4px; background: var(--s3); border-radius: 4px; overflow: hidden; margin-top: 14px; }
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 4px; transition: width 0.4s; }
+
+/* ─── TAGS ─── */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.tag-g { background: rgba(0,212,170,0.12); color: var(--green); }
+.tag-r { background: rgba(255,77,106,0.12); color: var(--red); }
+.tag-y { background: rgba(245,200,66,0.12); color: var(--gold); }
+.tag-a { background: rgba(124,107,255,0.12); color: var(--accent); }
+.tag-b { background: rgba(77,159,255,0.12); color: var(--blue); }
+
+/* ─── SCREEN MAP ─── */
+.screen-map {
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 14px 0;
+}
+
+.screen-top {
+  background: var(--s3);
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.screen-zones {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  grid-template-rows: auto auto;
+  gap: 1px;
+  background: var(--border);
+}
+
+.screen-zone {
+  background: var(--s2);
+  padding: 14px;
+  min-height: 80px;
+}
+
+.screen-zone.chart-zone { grid-row: 1 / 3; }
+.screen-zone.order-zone { grid-row: 1 / 2; }
+.screen-zone.pos-zone { grid-column: 1 / 3; border-top: 1px solid var(--border); }
+
+.zone-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.zone-item {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.zone-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.zone-item p { font-size: 12px; margin: 0; }
+
+/* ─── SCROLLBAR ─── */
+.main::-webkit-scrollbar { width: 4px; }
+.main::-webkit-scrollbar-track { background: transparent; }
+.main::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* ─── MOBILE ─── */
+@media(max-width: 768px) {
+  .sidebar { display: none; }
+  .mobile-tabs {
+    display: flex;
+    overflow-x: auto;
+    padding: 8px 16px;
+    gap: 8px;
+    background: var(--s1);
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .mobile-tab {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    background: var(--s2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--muted2);
+    cursor: pointer;
+    font-family: var(--display);
+    white-space: nowrap;
+  }
+  .mobile-tab.active { background: rgba(124,107,255,0.15); border-color: var(--accent); color: var(--accent); }
+  .content { padding: 20px 16px; }
+  .section-hero { padding: 24px 16px 20px; }
+}
+
+@media(min-width: 769px) {
+  .mobile-tabs { display: none; }
+}
+
+/* ─── ANIMATION ─── */
+.section.active .card,
+.section.active .steps,
+.section.active .block,
+.section.active .scenario {
+  animation: fadeSlide 0.25s ease both;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── PAIR SELECTOR ─── */
+.pair-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; }
+
+.pair-card {
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  cursor: default;
+  transition: border-color 0.15s;
+}
+
+.pair-card:hover { border-color: var(--border2); }
+.pair-card .pair-name { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.pair-card .pair-rec { font-size: 11px; margin-bottom: 8px; }
+.pair-card .pair-detail { font-size: 11px; color: var(--muted); }
+
+/* ─── TIMEFRAME ─── */
+.tf-row { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+
+.tf-item {
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-align: center;
+  min-width: 80px;
+}
+
+.tf-label { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--text); }
+.tf-use { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.tf-role { font-size: 11px; margin-top: 4px; font-weight: 600; }
+
+/* divider */
+.divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+/* inline code */
+code {
+  font-family: var(--mono);
+  font-size: 11px;
+  background: rgba(124,107,255,0.12);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* badge inline */
+.ib { font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 3px; vertical-align: middle; }
+.ib-g { background: rgba(0,212,170,0.15); color: var(--green); }
+.ib-r { background: rgba(255,77,106,0.15); color: var(--red); }
+.ib-y { background: rgba(245,200,66,0.15); color: var(--gold); }
+
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">// Manual</div>
+    <div class="sidebar-title">Futuros Binance<br>Guía Completa</div>
+  </div>
+  <div class="sidebar-nav">
+
+    <div class="nav-group-label">Fundamentos</div>
+    <button class="nav-item active" onclick="nav('s-pantalla')"><span class="icon">🖥</span> La pantalla completa</button>
+    <button class="nav-item" onclick="nav('s-setup')"><span class="icon">⚙️</span> Setup de cuenta</button>
+
+    <div class="nav-group-label">Decisiones clave</div>
+    <button class="nav-item" onclick="nav('s-modo')"><span class="icon">🔀</span> Margen & Modo</button>
+    <button class="nav-item" onclick="nav('s-leverage')"><span class="icon">⚡</span> Apalancamiento</button>
+    <button class="nav-item" onclick="nav('s-ordenes')"><span class="icon">📋</span> Tipos de órdenes</button>
+    <button class="nav-item" onclick="nav('s-size')"><span class="icon">📐</span> Tamaño de posición</button>
+
+    <div class="nav-group-label">Análisis</div>
+    <button class="nav-item" onclick="nav('s-tendencia')"><span class="icon">📈</span> Leer la tendencia</button>
+    <button class="nav-item" onclick="nav('s-indicadores')"><span class="icon">🔭</span> Indicadores</button>
+    <button class="nav-item" onclick="nav('s-momentos')"><span class="icon">🎯</span> Long vs Short</button>
+
+    <div class="nav-group-label">Operativa</div>
+    <button class="nav-item" onclick="nav('s-abrir')"><span class="icon">🟢</span> Abrir posición</button>
+    <button class="nav-item" onclick="nav('s-gestionar')"><span class="icon">🛡</span> Gestionar & cerrar</button>
+    <button class="nav-item" onclick="nav('s-riesgo')"><span class="icon">🧮</span> Gestión de riesgo</button>
+
+    <div class="nav-group-label">Referencia</div>
+    <button class="nav-item" onclick="nav('s-checklist')"><span class="icon">✅</span> Checklist pre-trade</button>
+    <button class="nav-item" onclick="nav('s-errores')"><span class="icon">⚠️</span> Errores frecuentes</button>
+  </div>
+</nav>
+
+<!-- ═══════════ MOBILE TABS ═══════════ -->
+<div class="mobile-tabs">
+  <div class="mobile-tab active" onclick="nav('s-pantalla')">Pantalla</div>
+  <div class="mobile-tab" onclick="nav('s-setup')">Setup</div>
+  <div class="mobile-tab" onclick="nav('s-modo')">Margen</div>
+  <div class="mobile-tab" onclick="nav('s-leverage')">Leverage</div>
+  <div class="mobile-tab" onclick="nav('s-ordenes')">Órdenes</div>
+  <div class="mobile-tab" onclick="nav('s-size')">Tamaño</div>
+  <div class="mobile-tab" onclick="nav('s-tendencia')">Tendencia</div>
+  <div class="mobile-tab" onclick="nav('s-indicadores')">Indicadores</div>
+  <div class="mobile-tab" onclick="nav('s-momentos')">Long/Short</div>
+  <div class="mobile-tab" onclick="nav('s-abrir')">Abrir</div>
+  <div class="mobile-tab" onclick="nav('s-gestionar')">Gestionar</div>
+  <div class="mobile-tab" onclick="nav('s-riesgo')">Riesgo</div>
+  <div class="mobile-tab" onclick="nav('s-checklist')">Checklist</div>
+  <div class="mobile-tab" onclick="nav('s-errores')">Errores</div>
+</div>
+
+<!-- ═══════════ MAIN CONTENT ═══════════ -->
+<main class="main">
+
+<!-- ══════ 1. PANTALLA ══════ -->
+<div id="s-pantalla" class="section active">
+  <div class="section-hero" data-num="01">
+    <div class="section-tag">Fundamentos</div>
+    <h2>La pantalla de Futuros — zona por zona</h2>
+    <p>Antes de tocar cualquier botón, entendés qué hace cada parte. Binance Futures es la misma URL: <strong>futures.binance.com</strong> o desde la web: <strong>Derivatives → USD-M Futures</strong>.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">Mapa visual de la interfaz</div>
+      <div class="screen-map">
+        <div class="screen-top">BINANCE FUTURES — USD-M — BTCUSDT PERPETUAL</div>
+        <div class="screen-zones">
+          <div class="screen-zone">
+            <div class="zone-label">Zona superior — Header del par</div>
+            <div class="zone-item"><div class="zone-dot" style="background:var(--accent)"></div><p><strong>Nombre del par:</strong> Clic para cambiar par. Perpetual = sin fecha de vencimiento.</p></div>
+            <div class="zone-item"><div class="zone-dot" style="background:var(--green)"></div><p><strong>Last Price:</strong> Último precio ejecutado en el libro de órdenes. Es el número grande.</p></div>
+            <div class="zone-item"><div class="zone-dot" style="background:var(--gold)"></div><p><strong>Mark Price:</strong> Precio calculado por Binance con índice de múltiples exchanges. Las liquidaciones usan este precio, no Last Price.</p></div>
+            <div class="zone-item"><div class="zone-dot" style="background:var(--red)"></div><p><strong>Index Price:</strong> Promedio ponderado de BTC en exchanges spot. Referencia del Mark.</p></div>
+            <div class="zone-item"><div class="zone-dot" style="background:var(--blue)"></div><p><strong>Funding Rate:</strong> Tasa que se cobra/paga cada 8hs. Si es +0.01%, los longs pagan 0.01% a los shorts. Siempre chequealo antes de entrar.</p></div>
+            <div class="zone-item"><div class="zone-dot" style="background:var(--muted2)"></div><p><strong>24h Volume:</strong> Volumen del día. BTC suele tener 20–50B USD. Alto volumen = alta liquidez = mejor ejecución.</p></div>
+          </div>
+          <div class="screen-zone order-zone">
+            <div class="zone-label">Panel derecho — Órdenes</div>
+            <div class="zone-item"><div class="zone-dot" style="background:var(--accent)"></div><p>Aquí configurás todo: tipo de orden, leverage, tamaño, SL/TP, dirección (Long/Short).</p></div>
+            <div class="zone-item"><div class="zone-dot" style="background:var(--green)"></div><p>Botón verde = <strong>[Buy/Long]</strong></p></div>
+            <div class="zone-item"><div class="zone-dot" style="background:var(--red)"></div><p>Botón rojo = <strong>[Sell/Short]</strong></p></div>
+          </div>
+          <div class="screen-zone pos-zone">
+            <div class="zone-label">Panel inferior — Posiciones y órdenes activas</div>
+            <div class="zone-item"><div class="zone-dot" style="background:var(--green)"></div><p><strong>Positions:</strong> Posiciones abiertas con PnL en tiempo real, precio entrada, liquidación, tamaño.</p></div>
+            <div class="zone-item"><div class="zone-dot" style="background:var(--gold)"></div><p><strong>Open Orders:</strong> Órdenes limit pendientes de ejecución. Podés cancelarlas acá.</p></div>
+            <div class="zone-item"><div class="zone-dot" style="background:var(--blue)"></div><p><strong>Order History:</strong> Historial de órdenes ejecutadas y canceladas.</p></div>
+            <div class="zone-item"><div class="zone-dot" style="background:var(--muted2)"></div><p><strong>Transaction History:</strong> Registro de PnL realizado, comisiones, funding pagado.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">El order book (libro de órdenes)</div>
+      <p>A la derecha del gráfico o debajo del header según la vista. Es la columna de <strong>precios en rojo arriba y verde abajo</strong>. Los rojos son vendedores (asks), los verdes son compradores (bids).</p>
+      <div class="card accent-left">
+        <p><strong>¿Para qué te sirve?</strong> Si ves una acumulación masiva de órdenes en un precio específico (un "muro"), el mercado tiende a frenar ahí. Si ese muro desaparece, el precio suele moverse rápido. No es una señal de entrada, es contexto.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Gráfico de velas — Configuraciones esenciales</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-marker">TF</div>
+          <div class="step-content">
+            <h4>Temporalidad (timeframe)</h4>
+            <p>Arriba del gráfico, los botones <span class="btn-ref">1m</span> <span class="btn-ref">5m</span> <span class="btn-ref">15m</span> <span class="btn-ref">1h</span> <span class="btn-ref">4h</span> <span class="btn-ref">1D</span>. Cada vela representa ese período. Una vela de 4H = 4 horas de precio comprimido.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">IND</div>
+          <div class="step-content">
+            <h4>Agregar indicadores</h4>
+            <p>Botón <span class="btn-ref accent">Indicators</span> arriba del gráfico. Escribís el nombre (EMA, RSI, MACD, Volume, VWAP) y lo agregás. Configuración: clic en el nombre del indicador que apareció en el gráfico.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">TL</div>
+          <div class="step-content">
+            <h4>Dibujar líneas de soporte/resistencia</h4>
+            <p>Toolbar izquierda del gráfico → ícono de línea horizontal → clic y arrastrás. Para borrar: clic en la línea → tecla Delete. Usá el zoom con scroll.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">AL</div>
+          <div class="step-content">
+            <h4>Alertas de precio</h4>
+            <p>Clic derecho en el gráfico → <span class="btn-ref">Add Alert</span>. O en el ícono de alarma. Te manda notificación cuando el precio llega a donde dijiste. Esto es clave para no estar mirando la pantalla todo el día.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 2. SETUP ══════ -->
+<div id="s-setup" class="section">
+  <div class="section-hero" data-num="02">
+    <div class="section-tag">Fundamentos</div>
+    <h2>Setup de cuenta — paso a paso en Binance</h2>
+    <p>Cómo configurar todo antes de abrir el primer trade. Cada paso tiene una decisión explícita.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">Acceder a Futuros</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-marker">01</div>
+          <div class="step-content">
+            <h4>Desde binance.com → menú superior → <span class="btn-ref accent">Derivatives</span> → <span class="btn-ref accent">USD-M Futures</span></h4>
+            <p>O directamente: <strong>futures.binance.com</strong>. La primera vez te pide activar la cuenta de futuros. Aceptás los términos.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">02</div>
+          <div class="step-content">
+            <h4>Transferir fondos: <span class="btn-ref">Transfer</span></h4>
+            <p>Arriba a la derecha del panel → <span class="btn-ref">Transfer</span>. Desde: <strong>Spot Wallet</strong>. Hacia: <strong>USD-M Futures</strong>. Monto: lo que querés usar. El USDT llega al toque.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">03</div>
+          <div class="step-content">
+            <h4>Activar Testnet primero: <strong>testnet.binancefuture.com</strong></h4>
+            <p>Misma interfaz, dinero ficticio. Creás cuenta separada. La primera semana hacés todo acá. Nada de real hasta que ejecutaste 15+ trades simulados con disciplina.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Pares recomendados para empezar</div>
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="pair-name">BTCUSDT</div>
+          <div class="pair-rec"><span class="ib ib-g">IDEAL</span></div>
+          <div class="pair-detail">Máxima liquidez. Menor manipulación. Spread mínimo. Stops más respetados. El mejor para aprender.</div>
+        </div>
+        <div class="pair-card">
+          <div class="pair-name">ETHUSDT</div>
+          <div class="pair-rec"><span class="ib ib-g">BUENO</span></div>
+          <div class="pair-detail">Alta liquidez, más volátil que BTC (~1.5x). Movimientos más amplios = más ganancia y más riesgo.</div>
+        </div>
+        <div class="pair-card">
+          <div class="pair-name">SOLUSDT</div>
+          <div class="pair-rec"><span class="ib ib-y">CON CUIDADO</span></div>
+          <div class="pair-detail">Buena liquidez, pero volátil y sensible a noticias. Para cuando tenés experiencia en BTC/ETH.</div>
+        </div>
+        <div class="pair-card">
+          <div class="pair-name">ALTCOINS</div>
+          <div class="pair-rec"><span class="ib ib-r">EVITAR</span></div>
+          <div class="pair-detail">Bajo volumen, spreads altos, manipulación fácil. Podés perder por slippage solo al entrar.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 3. MODO & MARGEN ══════ -->
+<div id="s-modo" class="section">
+  <div class="section-hero" data-num="03">
+    <div class="section-tag">Decisiones Clave</div>
+    <h2>Margen y Modo de Posición</h2>
+    <p>Dos decisiones que definís antes de operar y que cambian completamente tu exposición al riesgo.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">Decisión 1: Cross Margin vs Isolated Margin</div>
+      <p>Se cambia haciendo clic en el indicador de modo que aparece en el panel de orden, arriba del campo de precio. Dice <code>Cross</code> o <code>Isolated</code>.</p>
+
+      <div class="decision-tree">
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">🔀</div>
+            <div class="dt-question">
+              <h4>¿Cuál modo de margen elegir?</h4>
+              <p>Esto define cuánto de tu capital puede perder una sola posición</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label green">✓ ISOLATED — Recomendado para empezar</div>
+                <p>El margen de esta posición es <strong>fijo y separado</strong>. Si la posición se liquida, perdés solo el margen que asignaste a esa orden. El resto de tu balance está intacto. Ej: asignás $50 de margen → pérdida máxima = $50.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label red">⚠ CROSS — Solo con experiencia</div>
+                <p>Todas tus posiciones comparten <strong>todo tu balance</strong> como margen. Si una posición va muy en contra, Binance toma saldo de las otras posiciones para evitar liquidación. Si no alcanza, te liquidan todo. Permite mayor flexibilidad pero el riesgo es total.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-icon">⚠️</div>
+        <div><b>El default de Binance suele ser Cross.</b> Cada vez que abras un trade nuevo, verificá que esté en Isolated antes de confirmar. Binance puede cambiar el modo entre sesiones.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Decisión 2: One-Way Mode vs Hedge Mode</div>
+      <p>Se cambia en <span class="btn-ref accent">Preferencias</span> (ícono de engranaje arriba a la derecha del panel de orden) → <span class="btn-ref">Position Mode</span>.</p>
+
+      <div class="decision-tree">
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">🎯</div>
+            <div class="dt-question">
+              <h4>¿One-Way o Hedge Mode?</h4>
+              <p>Define si podés tener posiciones opuestas en el mismo par al mismo tiempo</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label green">✓ ONE-WAY MODE — Para empezar</div>
+                <p>Solo podés tener una dirección activa por par. Si tenés un Long en BTC, para abrir un Short en BTC tenés que cerrar el Long primero. Simple, sin confusión.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label blue">HEDGE MODE — Avanzado</div>
+                <p>Podés tener Long y Short del mismo par abiertos simultáneamente. Útil para estrategias de cobertura o traders que quieren proteger una posición mientras abren la opuesta. No lo necesitás al principio.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Decisión 3: Multi-Asset Mode vs Single-Asset Mode</div>
+      <p>En <span class="btn-ref accent">Preferencias</span> → <span class="btn-ref">Asset Mode</span>.</p>
+      <div class="card green-left">
+        <p><strong>Single-Asset Mode (recomendado):</strong> Cada posición usa como margen solo el activo del par. Para BTCUSDT, usás USDT. Simple y claro.</p>
+        <p style="margin-top:8px;"><strong>Multi-Asset Mode:</strong> Binance puede usar otros activos como BNB o ETH de tu billetera como margen adicional. Más complejo, no lo necesitás ahora.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 4. LEVERAGE ══════ -->
+<div id="s-leverage" class="section">
+  <div class="section-hero" data-num="04">
+    <div class="section-tag">Decisiones Clave</div>
+    <h2>Apalancamiento — la decisión más importante</h2>
+    <p>El leverage amplifica ganancias y pérdidas en el mismo ratio. Con 10x, un movimiento del 1% vale 10% de tu margen.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">Cómo cambiarlo en Binance</div>
+      <p>En el panel de orden, arriba a la izquierda, hay un número que dice <code>20x</code> o <code>10x</code>. Hacés clic ahí y se abre el slider. Arrastrás o escribís el número. Confirmás.</p>
+      <div class="callout warn">
+        <div class="callout-icon">⚠️</div>
+        <div><b>El leverage se guarda por par, no por sesión.</b> Si lo dejás en 20x en BTCUSDT, la próxima vez que entrás sigue en 20x. Verificalo siempre.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Qué significa cada nivel</div>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Leverage</th><th>Margen requerido</th><th>Liquidación aprox (Long)</th><th>¿Para quién?</th></tr>
+          <tr><td class="hi">2x</td><td>50% del nocional</td><td>−50% del precio entrada</td><td class="g">Primeros trades reales</td></tr>
+          <tr><td class="hi">3x</td><td>33%</td><td>−33%</td><td class="g">Aprendizaje con algo de amplificación</td></tr>
+          <tr><td class="hi">5x</td><td>20%</td><td>−20%</td><td class="y">Cuando tenés método probado</td></tr>
+          <tr><td class="hi">10x</td><td>10%</td><td>−10%</td><td class="y">Traders con experiencia real</td></tr>
+          <tr><td class="hi">20x</td><td>5%</td><td>−5%</td><td class="r">Especulativo, requiere stops muy ajustados</td></tr>
+          <tr><td class="hi">50x+</td><td>2% o menos</td><td>−2% o menos</td><td class="r">Gambling. No recomendado.</td></tr>
+        </table>
+      </div>
+      <div class="callout tip">
+        <div class="callout-icon">✓</div>
+        <div><b>Empezá con 3x.</b> No es aburrido: si BTC sube 5%, tu ganancia es 15% sobre el margen. Y si te equivocás, el precio necesita caer 33% para liquidarte, lo que te da tiempo de gestionar.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">La trampa mental del leverage alto</div>
+      <div class="decision-tree">
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">🧠</div>
+            <div class="dt-question">
+              <h4>"Con más leverage gano más con el mismo capital"</h4>
+              <p>Esto es verdad en teoría. En la práctica, pasa esto:</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label red">EL PROBLEMA REAL</div>
+                <p>Con 20x, tu stop-loss tiene que estar a menos de 2% de distancia o te arriesgás a una liquidación. BTC puede moverse 2% en 5 minutos por volatilidad normal. Resultado: te sacan del trade por ruido de mercado, no porque tu análisis era incorrecto.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label green">LA SOLUCIÓN</div>
+                <p>Usá leverage bajo + tamaño de posición adecuado. Si querés más exposición, aumentá el capital invertido, no el leverage. 3x con $200 de margen = $600 nocional. Mucho más manejable que 10x con $60 de margen = $600 nocional pero con liquidación a 10% de distancia.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 5. ÓRDENES ══════ -->
+<div id="s-ordenes" class="section">
+  <div class="section-hero" data-num="05">
+    <div class="section-tag">Decisiones Clave</div>
+    <h2>Tipos de órdenes — cuándo usar cada una</h2>
+    <p>En el panel derecho, el selector de tipo de orden está arriba del campo de precio. Cada tipo tiene un comportamiento diferente.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">Órdenes de entrada</div>
+      <div class="decision-tree">
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">⚡</div>
+            <div class="dt-question">
+              <h4>Market Order <span class="btn-ref">Market</span></h4>
+              <p>Ejecuta instantáneamente al mejor precio disponible</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label green">CUÁNDO USARLA</div>
+                <p>Cuando el precio ya tocó tu zona y querés entrar YA. También para salidas de emergencia cuando el mercado se mueve rápido en tu contra. La velocidad es la prioridad.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label red">CUIDADO</div>
+                <p>En momentos de alta volatilidad (noticias, dumps/pumps), el precio de ejecución puede ser peor que el precio que ves (slippage). En BTC con alta liquidez, el slippage suele ser pequeño. En altcoins, puede ser significativo.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label gold">COMISIÓN</div>
+                <p>Market orders pagan comisión de <strong>taker</strong> (0.04% en Binance Futures). Las Limit pagan <strong>maker</strong> (0.02%). El doble de comisión por la inmediatez.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">🎯</div>
+            <div class="dt-question">
+              <h4>Limit Order <span class="btn-ref">Limit</span></h4>
+              <p>Se ejecuta solo si el mercado llega a tu precio específico</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label green">CUÁNDO USARLA</div>
+                <p>Entrás a precio planificado. BTC está en $67.000 y querés entrar en $66.500 cuando haga pullback. Ponés un Limit en $66.500, se queda esperando. Si el precio no llega, la orden no se ejecuta. Ideal para la mayoría de entradas planificadas.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label gold">PARÁMETRO: Post-Only</div>
+                <p>Checkbox que podés activar en la orden Limit. Garantiza que tu orden sea maker (agrega liquidez). Si fuera a ejecutarse como taker inmediatamente, la cancela. Útil para asegurar la comisión baja.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label blue">PARÁMETRO: GTC / IOC / FOK</div>
+                <p><strong>GTC (Good Till Cancel):</strong> La orden queda activa hasta que se ejecuta o la cancelás. Esto es lo que querés casi siempre. <strong>IOC:</strong> Ejecuta lo que pueda ahora, cancela el resto. <strong>FOK:</strong> Ejecuta todo o cancela todo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">📊</div>
+            <div class="dt-question">
+              <h4>Stop-Limit Order <span class="btn-ref">Stop-Limit</span></h4>
+              <p>Se activa al llegar a un precio gatillo, luego pone una orden Limit</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label blue">CÓMO FUNCIONA</div>
+                <p>Ingresás dos precios: <strong>Stop</strong> (precio gatillo donde se activa) y <strong>Limit</strong> (precio al que se ejecuta). Ej: BTC en $67k, querés entrar a $67.500 si rompe esa resistencia. Stop: $67.400, Limit: $67.500. Cuando el precio toca $67.400, se coloca una orden Limit a $67.500.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label red">RIESGO</div>
+                <p>Si el precio sube muy rápido y pasa de $67.400 a $67.600 sin pasar por $67.500, tu orden no se ejecuta. Te quedás afuera del trade. Por eso para stops de protección, usá Stop-Market.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">🚨</div>
+            <div class="dt-question">
+              <h4>Stop-Market Order <span class="btn-ref">Stop-Market</span></h4>
+              <p>Se activa al llegar al precio gatillo, luego ejecuta a mercado</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label green">USO PRINCIPAL: Stop-Loss</div>
+                <p>Tu stop-loss debería ser siempre un Stop-Market, no Stop-Limit. Garantiza que salís del trade aunque haya volatilidad extrema. Puede tener algo de slippage, pero la salida está garantizada.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label blue">TAMBIÉN: Entradas en ruptura</div>
+                <p>Si querés entrar cuando BTC rompe un nivel clave ($67.500) con garantía de ejecución, Stop-Market es más seguro que Stop-Limit. Pagás la comisión de taker pero no te quedás afuera.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">📈</div>
+            <div class="dt-question">
+              <h4>Trailing Stop Order <span class="btn-ref">Trailing Stop</span></h4>
+              <p>El stop se mueve automáticamente siguiendo el precio a tu favor</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label blue">CÓMO FUNCIONA</div>
+                <p>Definís un "Callback Rate" (ej: 1%). Si el precio sube $1.000, el stop sube $1.000. Si el precio baja 1% desde el máximo alcanzado, se ejecuta el cierre. Permite "dejar correr ganancias" sin mirar la pantalla.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label gold">CUÁNDO USARLO</div>
+                <p>Cuando tenés una posición con buena ganancia y querés maximizarla sin cerrarla manualmente. El riesgo: en movimientos muy volátiles, el stop puede ejecutarse en un spike temporal antes de que el precio continúe.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">TP/SL al abrir la posición</div>
+      <p>Al configurar la orden (antes de confirmar), hay un toggle <span class="btn-ref accent">TP/SL</span>. Activarlo te permite ingresar dos precios adicionales:</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-marker">TP</div>
+          <div class="step-content">
+            <h4>Take Profit Price</h4>
+            <p>El precio al que querés cerrar la posición con ganancia. Se ejecuta como una orden Limit (podés elegir Market también). Una vez que llegás ahí, la posición se cierra automáticamente.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">SL</div>
+          <div class="step-content">
+            <h4>Stop Loss Price</h4>
+            <p>El precio al que querés cerrar con pérdida controlada. Se ejecuta como Stop-Market por default (garantiza salida). Este precio lo definís <strong>antes</strong> de entrar, nunca después.</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout tip">
+        <div class="callout-icon">✓</div>
+        <div><b>Cargá siempre TP/SL al abrir.</b> Una vez ejecutada la posición, podés modificarlos haciendo clic derecho sobre la posición en el panel inferior → <span class="btn-ref">Edit TP/SL</span>. O clic en el precio de TP/SL que aparece en el gráfico directamente.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 6. SIZE ══════ -->
+<div id="s-size" class="section">
+  <div class="section-hero" data-num="06">
+    <div class="section-tag">Decisiones Clave</div>
+    <h2>Tamaño de posición — el cálculo exacto</h2>
+    <p>El campo más importante del panel de orden. El error más común es usar % del balance sin calcular el riesgo real.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">Los campos en el panel de orden</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-marker">$</div>
+          <div class="step-content">
+            <h4>Campo "Amount" o "Size" — en USDT o en BTC</h4>
+            <p>Podés elegir la unidad en el dropdown al lado del campo. <strong>Usá USDT siempre</strong> para tener claridad del capital invertido. Si ponés en BTC, el valor nocional cambia con el precio.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">%</div>
+          <div class="step-content">
+            <h4>Slider de porcentaje (10%, 25%, 50%, 75%, 100%)</h4>
+            <p>Abajo del campo Amount. Esto es el porcentaje de tu <strong>margen disponible</strong> que usás, no del balance. <strong>Evitá este slider</strong>: no te dice cuánto estás arriesgando en USDT reales.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">🔢</div>
+          <div class="step-content">
+            <h4>Calculadora integrada</h4>
+            <p>Ícono de calculadora en el panel de orden. Abrila siempre antes de confirmar. Campos: Entry Price, Exit Price, Qty, Leverage. Te da PnL, ROE, Liquidation Price. La usás para verificar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">El cálculo correcto de tamaño</div>
+      <p>La lógica es: primero definís cuánto querés arriesgar en USDT (1-2% del capital), luego calculás el tamaño que corresponde a eso dado tu stop-loss.</p>
+
+      <div class="formula">
+        <span class="cmt">// Paso 1: Definir riesgo en USDT</span><br>
+        Riesgo por trade = Capital total × 0.01 (1%)<br>
+        <span class="ex">// Ej: $300 total → riesgo = $3 por trade</span><br><br>
+
+        <span class="cmt">// Paso 2: Calcular distancia al stop</span><br>
+        Distancia stop (%) = |Precio entrada − Precio stop| ÷ Precio entrada<br>
+        <span class="ex">// Ej: entrada $65.000, stop $64.350 → (650/65.000) = 1%</span><br><br>
+
+        <span class="cmt">// Paso 3: Tamaño nocional</span><br>
+        Tamaño nocional = Riesgo USDT ÷ Distancia stop (%)<br>
+        <span class="ex">// Ej: $3 ÷ 0.01 = $300 nocional</span><br><br>
+
+        <span class="cmt">// Paso 4: Margen requerido</span><br>
+        Margen = Tamaño nocional ÷ Leverage<br>
+        <span class="ex">// Ej: $300 ÷ 3 = $100 de margen (lo que realmente usás)</span><br><br>
+
+        <span class="cmt">// Paso 5: Lo que escribís en "Amount"</span><br>
+        Amount en USDT = Tamaño nocional = $300
+      </div>
+
+      <div class="callout info">
+        <div class="callout-icon">ℹ️</div>
+        <div><b>En Binance Futures, el campo Amount es el nocional.</b> Si tenés 3x leverage y ponés $300 en Amount, Binance bloquea $100 de tu balance como margen. Los $300 son el "tamaño real" de la posición.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Verificación post-cálculo — lo que no debe pasar</div>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Verificar</th><th>Señal de alerta</th><th>Qué hacer</th></tr>
+          <tr><td class="hi">Precio de liquidación</td><td class="r">Está más cerca que tu stop-loss</td><td>Reducí el leverage o el tamaño</td></tr>
+          <tr><td class="hi">Margen requerido</td><td class="r">Es más del 20% de tu balance</td><td>Reducí el tamaño nocional</td></tr>
+          <tr><td class="hi">Ratio R/R</td><td class="r">Menor a 1:1.5</td><td>Movió el TP más lejos o el SL más cerca</td></tr>
+          <tr><td class="hi">Funding Rate</td><td class="r">Mayor a 0.1% y abrís en esa dirección</td><td>Esperás a que baje o tomás la posición opuesta</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 7. TENDENCIA ══════ -->
+<div id="s-tendencia" class="section">
+  <div class="section-hero" data-num="07">
+    <div class="section-tag">Análisis</div>
+    <h2>Leer la tendencia — el primer paso antes de operar</h2>
+    <p>Antes de buscar una entrada, necesitás saber la dirección del mercado en distintos plazos. Esto define si buscás un Long o un Short.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">El sistema de múltiples temporalidades</div>
+      <p>Usás timeframes distintos para distintos propósitos. El principio: la tendencia del timeframe mayor manda.</p>
+
+      <div class="tf-row">
+        <div class="tf-item">
+          <div class="tf-label">1D</div>
+          <div class="tf-use">Diario</div>
+          <div class="tf-role" style="color:var(--accent)">Contexto macro</div>
+        </div>
+        <div class="tf-item">
+          <div class="tf-label">4H</div>
+          <div class="tf-use">4 horas</div>
+          <div class="tf-role" style="color:var(--green)">Tendencia principal</div>
+        </div>
+        <div class="tf-item">
+          <div class="tf-label">1H</div>
+          <div class="tf-use">1 hora</div>
+          <div class="tf-role" style="color:var(--gold)">Setup de entrada</div>
+        </div>
+        <div class="tf-item">
+          <div class="tf-label">15m</div>
+          <div class="tf-use">15 minutos</div>
+          <div class="tf-role" style="color:var(--blue)">Timing de entrada</div>
+        </div>
+        <div class="tf-item">
+          <div class="tf-label">5m</div>
+          <div class="tf-use">5 minutos</div>
+          <div class="tf-role" style="color:var(--muted)">Ajuste fino del precio</div>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <div class="callout-icon">ℹ️</div>
+        <div><b>Flujo de trabajo:</b> Empezás en 4H para definir la tendencia → bajás a 1H para identificar la zona de entrada → bajás a 15M para ejecutar con precisión. Nunca al revés.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Cómo identificar la tendencia en 4H</div>
+      <div class="decision-tree">
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">📈</div>
+            <div class="dt-question">
+              <h4>Estructura de precio: máximos y mínimos</h4>
+              <p>La base de toda lectura de tendencia</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label green">ALCISTA (Higher Highs + Higher Lows)</div>
+                <p>El precio forma máximos cada vez más altos Y mínimos cada vez más altos. BTC sube de $60k a $65k, baja a $63k, sube a $68k, baja a $65k, sube a $70k. Cada "piso" es más alto que el anterior. → <strong>Buscás Longs.</strong></p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label red">BAJISTA (Lower Highs + Lower Lows)</div>
+                <p>El precio forma máximos cada vez más bajos Y mínimos cada vez más bajos. BTC baja de $70k a $65k, sube a $67k (no llega al máximo anterior), vuelve a bajar a $62k. → <strong>Buscás Shorts.</strong></p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label gold">LATERAL (Rango)</div>
+                <p>El precio rebota entre dos niveles sin romper ninguno. Los máximos son similares, los mínimos son similares. → <strong>No operar tendencia.</strong> Podés operar el rebote (comprar en soporte, vender en resistencia) con stops muy ajustados.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">〰️</div>
+            <div class="dt-question">
+              <h4>EMAs — El filtro de tendencia más simple</h4>
+              <p>En Binance: Indicators → EMA → Configurás período</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label green">EMA 20 Y EMA 50 — Configuración básica</div>
+                <p>EMA 20 = promedio de las últimas 20 velas (rápida). EMA 50 = promedio de las últimas 50 (lenta).</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label green">SEÑAL ALCISTA</div>
+                <p>Precio está sobre las dos EMAs. EMA 20 está sobre EMA 50. Las EMAs apuntan hacia arriba. → Contexto de compra.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label red">SEÑAL BAJISTA</div>
+                <p>Precio está debajo de las dos EMAs. EMA 20 está debajo de EMA 50. Las EMAs apuntan hacia abajo. → Contexto de venta.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label gold">ZONA DE PELIGRO</div>
+                <p>Precio está entre las dos EMAs (o las EMAs están cruzadas pero planas). Mercado en transición. Esperá definición.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Soportes y Resistencias — cómo marcarlos</div>
+      <p>Son zonas de precio donde el mercado mostró "memoria": rebotó, frenó o rompió con fuerza en el pasado. El mercado tiende a reaccionar en esas mismas zonas en el futuro.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-marker">S</div>
+          <div class="step-content">
+            <h4>Soporte — "piso"</h4>
+            <p>Un precio donde el mercado bajó, frenó y rebotó hacia arriba. Mientras más veces rebotó, más fuerte es el soporte. En ese nivel, compradores entran y frenan la caída. Si lo rompe con fuerza, pasa a ser resistencia.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">R</div>
+          <div class="step-content">
+            <h4>Resistencia — "techo"</h4>
+            <p>Un precio donde el mercado subió, frenó y cayó. Vendedores entran en ese nivel. Si lo rompe con fuerza y volumen, pasa a ser soporte (principio de polaridad).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">🔎</div>
+          <div class="step-content">
+            <h4>Cómo buscarlos en el gráfico</h4>
+            <p>En 4H o 1D, buscás donde el precio hizo "picos" repetidos o donde las velas tienen mucha mecha (shadows largas). Los niveles redondos ($60.000, $65.000, $70.000) tienen valor psicológico adicional.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 8. INDICADORES ══════ -->
+<div id="s-indicadores" class="section">
+  <div class="section-hero" data-num="08">
+    <div class="section-tag">Análisis</div>
+    <h2>Indicadores — qué son, cómo leerlos, cuándo escucharlos</h2>
+    <p>Los indicadores son herramientas de confirmación, no de predicción. Nunca entres basándote solo en un indicador.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">Indicadores esenciales — setup completo</div>
+      <div class="indicator-grid">
+
+        <div class="ind-card">
+          <div class="ind-name">RSI — 14</div>
+          <h4>Relative Strength Index</h4>
+          <p>Oscila entre 0 y 100. Mide la velocidad y fuerza del movimiento reciente. Agrega en: <span class="btn-ref accent">Indicators</span> → "RSI" → período 14.</p>
+          <div class="ind-signal">
+            <div class="sig-row bull"><span class="sig-label">RSI &lt; 30</span><span class="sig-val">Zona sobrevendida → posible rebote</span></div>
+            <div class="sig-row bear"><span class="sig-label">RSI &gt; 70</span><span class="sig-val">Zona sobrecomprada → posible corrección</span></div>
+            <div class="sig-row neut"><span class="sig-label">RSI 40–60</span><span class="sig-val">Neutro, sin señal</span></div>
+            <div class="sig-row bull"><span class="sig-label">Divergencia +</span><span class="sig-val">Precio hace mínimos más bajos, RSI no. Señal de reversión alcista.</span></div>
+            <div class="sig-row bear"><span class="sig-label">Divergencia −</span><span class="sig-val">Precio hace máximos más altos, RSI no. Señal de reversión bajista.</span></div>
+          </div>
+        </div>
+
+        <div class="ind-card">
+          <div class="ind-name">MACD</div>
+          <h4>Moving Average Convergence Divergence</h4>
+          <p>Mide la relación entre dos EMAs (12 y 26). Agrega en: <span class="btn-ref accent">Indicators</span> → "MACD" → default (12, 26, 9).</p>
+          <div class="ind-signal">
+            <div class="sig-row bull"><span class="sig-label">Cruce alcista</span><span class="sig-val">Línea MACD cruza la señal hacia arriba: momentum alcista</span></div>
+            <div class="sig-row bear"><span class="sig-label">Cruce bajista</span><span class="sig-val">Línea MACD cruza la señal hacia abajo: momentum bajista</span></div>
+            <div class="sig-row bull"><span class="sig-label">Histograma +</span><span class="sig-val">Barras verdes creciendo: impulso alcista aumenta</span></div>
+            <div class="sig-row bear"><span class="sig-label">Histograma −</span><span class="sig-val">Barras rojas creciendo: impulso bajista aumenta</span></div>
+          </div>
+        </div>
+
+        <div class="ind-card">
+          <div class="ind-name">VWAP</div>
+          <h4>Volume Weighted Average Price</h4>
+          <p>Precio promedio ponderado por volumen del día. Agrega en: <span class="btn-ref accent">Indicators</span> → "VWAP". Reinicia cada día.</p>
+          <div class="ind-signal">
+            <div class="sig-row bull"><span class="sig-label">Precio &gt; VWAP</span><span class="sig-val">Compradores dominan el día, sesgo alcista intraday</span></div>
+            <div class="sig-row bear"><span class="sig-label">Precio &lt; VWAP</span><span class="sig-val">Vendedores dominan el día, sesgo bajista intraday</span></div>
+            <div class="sig-row neut"><span class="sig-label">Rebote en VWAP</span><span class="sig-val">Nivel de soporte/resistencia dinámico intraday</span></div>
+          </div>
+        </div>
+
+        <div class="ind-card">
+          <div class="ind-name">VOLUMEN</div>
+          <h4>Volume</h4>
+          <p>Cantidad de contratos transaccionados por vela. Es el indicador más honesto. Sin volumen, ningún movimiento es confiable.</p>
+          <div class="ind-signal">
+            <div class="sig-row bull"><span class="sig-label">Precio ↑ + Vol ↑</span><span class="sig-val">Movimiento alcista real y fuerte</span></div>
+            <div class="sig-row bear"><span class="sig-label">Precio ↓ + Vol ↑</span><span class="sig-val">Distribución / venta fuerte</span></div>
+            <div class="sig-row neut"><span class="sig-label">Precio ↑ + Vol ↓</span><span class="sig-val">Movimiento débil, posible fake-out</span></div>
+            <div class="sig-row neut"><span class="sig-label">Vol spike</span><span class="sig-val">Pico de volumen = zona de interés institucional</span></div>
+          </div>
+        </div>
+
+        <div class="ind-card">
+          <div class="ind-name">BB — Bollinger Bands</div>
+          <h4>Bandas de Bollinger</h4>
+          <p>Tres líneas: media (EMA 20) + banda superior e inferior (2 desvíos estándar). Mide la volatilidad. Agrega en: <span class="btn-ref accent">Indicators</span> → "Bollinger Bands".</p>
+          <div class="ind-signal">
+            <div class="sig-row bull"><span class="sig-label">Precio toca banda inferior</span><span class="sig-val">Posible sobreventa a corto plazo</span></div>
+            <div class="sig-row bear"><span class="sig-label">Precio toca banda superior</span><span class="sig-val">Posible sobrecompra a corto plazo</span></div>
+            <div class="sig-row neut"><span class="sig-label">Bandas se comprimen</span><span class="sig-val">"Squeeze" → movimiento fuerte inminente (no sabés la dirección)</span></div>
+            <div class="sig-row bull"><span class="sig-label">Bandas se abren</span><span class="sig-val">Alta volatilidad, tendencia en curso</span></div>
+          </div>
+        </div>
+
+        <div class="ind-card">
+          <div class="ind-name">Funding Rate</div>
+          <h4>Tasa de financiamiento</h4>
+          <p>No es un indicador del gráfico. Está en el header del par. Se actualiza cada 8hs. Indica el costo de mantener una posición.</p>
+          <div class="ind-signal">
+            <div class="sig-row bear"><span class="sig-label">Funding muy alto (+)</span><span class="sig-val">Longs apalancados dominan = posible corrección (longs pagan más)</span></div>
+            <div class="sig-row bull"><span class="sig-label">Funding muy negativo</span><span class="sig-val">Shorts dominan = posible squeeze alcista</span></div>
+            <div class="sig-row neut"><span class="sig-label">Funding neutro (~0)</span><span class="sig-val">Mercado equilibrado, sin sesgo de financiamiento</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Regla de las 3 confluencias</div>
+      <p>No entrés a un trade si no tenés al menos 3 factores a favor. Más confluencias = mayor probabilidad. Menos confluencias = mayor ruido.</p>
+      <div class="card accent-left">
+        <p>Ejemplo de 3 confluencias para un Long en BTC:</p>
+        <p>1. <strong>Tendencia 4H alcista</strong> (Higher Highs + Higher Lows, precio sobre EMA 50).</p>
+        <p>2. <strong>Precio en soporte fuerte</strong> (nivel que rebotó 3 veces en $64.800).</p>
+        <p>3. <strong>RSI en 1H cerca de 35</strong> (sobrevendido en el timeframe de entrada).</p>
+        <p>4. Bonus: <strong>Volumen aumenta en la vela de reversión</strong>.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 9. MOMENTOS LONG vs SHORT ══════ -->
+<div id="s-momentos" class="section">
+  <div class="section-hero" data-num="09">
+    <div class="section-tag">Análisis</div>
+    <h2>¿Cuándo ir Long, Short, o esperar?</h2>
+    <p>La decisión de dirección más el timing. Esto es lo que diferencia a un trader de alguien que adivina.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">Escenarios tipo — reconocerlos en el gráfico</div>
+
+      <div class="scenario">
+        <div class="scenario-header long-h" onclick="toggleScenario(this)">
+          <span class="scenario-badge badge-long">LONG</span>
+          <h4>Pullback a soporte en tendencia alcista</h4>
+          <span class="scenario-toggle">▶</span>
+        </div>
+        <div class="scenario-body">
+          <p><strong>Contexto 4H:</strong> BTC hace Higher Highs y Higher Lows. EMA 20 &gt; EMA 50, ambas apuntando arriba.</p>
+          <p><strong>Setup 1H:</strong> El precio corrige y llega a la EMA 50 en 4H o a un soporte horizontal previo. RSI en 1H cae a 35-40. Buscás una vela de reversión en esa zona (martillo, engulfing alcista).</p>
+          <p><strong>Entrada:</strong> Limit justo encima del cierre de la vela de reversión.</p>
+          <p><strong>Stop-Loss:</strong> Debajo del mínimo de la vela de reversión (o debajo del soporte, 0.2-0.3% extra de colchón).</p>
+          <p><strong>Take Profit:</strong> Próxima resistencia significativa o el máximo anterior. Ratio mínimo 1:2.</p>
+          <div class="callout tip" style="margin-top:12px;"><div class="callout-icon">✓</div><div>Este es el setup de mayor probabilidad para principiantes. La tendencia ya hizo el trabajo, solo aprovechás la corrección.</div></div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-header long-h" onclick="toggleScenario(this)">
+          <span class="scenario-badge badge-long">LONG</span>
+          <h4>Ruptura de resistencia con volumen</h4>
+          <span class="scenario-toggle">▶</span>
+        </div>
+        <div class="scenario-body">
+          <p><strong>Contexto:</strong> BTC lleva semanas sin poder romper $68.000. Hay lateralización. Bandas de Bollinger se comprimen.</p>
+          <p><strong>Setup:</strong> Una vela cierra con fuerza por encima de $68.000 con volumen 2x el promedio. MACD hace cruce alcista.</p>
+          <p><strong>Entrada:</strong> Stop-Market a $68.100 (para garantizar entrás en la ruptura). O esperar el retesteo: el precio rompe $68.000, vuelve a testearlo desde arriba, y rebotás ahí con Limit.</p>
+          <p><strong>Stop-Loss:</strong> Debajo de $67.700 (debajo de la zona de ruptura).</p>
+          <p><strong>Take Profit:</strong> Próxima resistencia mayor o extensión de Fibonacci.</p>
+          <div class="callout warn" style="margin-top:12px;"><div class="callout-icon">⚠️</div><div>Las rupturas falsas son comunes en crypto. Por eso, esperar el retesteo tiene mayor probabilidad aunque sacrificás algunos puntos de ganancia.</div></div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-header short-h" onclick="toggleScenario(this)">
+          <span class="scenario-badge badge-short">SHORT</span>
+          <h4>Rechazo en resistencia en tendencia bajista</h4>
+          <span class="scenario-toggle">▶</span>
+        </div>
+        <div class="scenario-body">
+          <p><strong>Contexto 4H:</strong> BTC hace Lower Highs y Lower Lows. EMA 20 &lt; EMA 50, ambas planas o apuntando abajo.</p>
+          <p><strong>Setup 1H:</strong> El precio rebota al alza y llega a la EMA 20 en 4H o a una resistencia previa. RSI en 1H llega a 60-65. Aparece una vela de rechazo (shooting star, engulfing bajista).</p>
+          <p><strong>Entrada:</strong> Limit justo debajo del cierre de la vela de rechazo.</p>
+          <p><strong>Stop-Loss:</strong> Encima del máximo de la vela de rechazo + colchón.</p>
+          <p><strong>Take Profit:</strong> Próximo soporte significativo o mínimo anterior.</p>
+          <div class="callout danger" style="margin-top:12px;"><div class="callout-icon">🔴</div><div>Los Shorts tienen un riesgo adicional: el mercado tiende a subir más de lo esperado cuando hay short-squeezes (shorts forzados a cerrar = sube rápido). El stop-loss es crítico.</div></div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-header short-h" onclick="toggleScenario(this)">
+          <span class="scenario-badge badge-short">SHORT</span>
+          <h4>Ruptura de soporte con volumen</h4>
+          <span class="scenario-toggle">▶</span>
+        </div>
+        <div class="scenario-body">
+          <p><strong>Contexto:</strong> BTC lleva tiempo rebotando en $62.000. Funding Rate positivo (longs dominan). Una vela cierra con fuerza debajo de $62.000 con volumen alto.</p>
+          <p><strong>Entrada:</strong> Stop-Market a $61.900. O esperar retesteo: el precio rompe $62.000, vuelve a testearlo desde abajo y rechaza → Short con Limit.</p>
+          <p><strong>Stop-Loss:</strong> Encima de $62.300 (encima de la zona rota).</p>
+          <p><strong>Take Profit:</strong> Próximo soporte mayor.</p>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-header wait-h" onclick="toggleScenario(this)">
+          <span class="scenario-badge badge-wait">ESPERAR</span>
+          <h4>Mercado en rango sin definición</h4>
+          <span class="scenario-toggle">▶</span>
+        </div>
+        <div class="scenario-body">
+          <p><strong>Señales de que es mejor esperar:</strong></p>
+          <p>• Las EMAs están cruzadas pero planas (sin pendiente clara).</p>
+          <p>• El precio va de un lado a otro sin romper nada.</p>
+          <p>• El volumen es bajo y las velas son pequeñas.</p>
+          <p>• RSI oscila entre 40 y 60 sin llegar a extremos.</p>
+          <p>• Hay noticias macroeconómicas importantes en las próximas horas.</p>
+          <div class="callout gold" style="margin-top:12px; background: rgba(245,200,66,0.07); border: 1px solid rgba(245,200,66,0.2); color: var(--gold);">
+            <div class="callout-icon">💡</div>
+            <div>El dinero en trading no se hace operando mucho. Se hace esperando los setups correctos y ejecutando bien. Un trader que opera 2 veces por semana con disciplina supera a uno que opera 10 veces por día sin criterio.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="block">
+      <div class="block-title">Patrones de velas clave — cómo reconocerlos</div>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Patrón</th><th>Qué ves</th><th>Señal</th><th>Confirmar con</th></tr>
+          <tr><td class="hi">Martillo (Hammer)</td><td>Vela con mecha inferior larga, cuerpo pequeño arriba</td><td class="g">Reversión alcista</td><td>Volumen + en soporte</td></tr>
+          <tr><td class="hi">Shooting Star</td><td>Vela con mecha superior larga, cuerpo pequeño abajo</td><td class="r">Reversión bajista</td><td>Volumen + en resistencia</td></tr>
+          <tr><td class="hi">Bullish Engulfing</td><td>Vela verde que "engulle" toda la vela roja anterior</td><td class="g">Fuerza compradora</td><td>RSI bajo + soporte</td></tr>
+          <tr><td class="hi">Bearish Engulfing</td><td>Vela roja que "engulle" toda la vela verde anterior</td><td class="r">Fuerza vendedora</td><td>RSI alto + resistencia</td></tr>
+          <tr><td class="hi">Doji</td><td>Vela con cuerpo casi inexistente, mechas de ambos lados</td><td class="y">Indecisión</td><td>Contexto de la zona</td></tr>
+          <tr><td class="hi">Marubozu</td><td>Vela de un solo color, sin mechas o con mechas mínimas</td><td>Fuerte impulso en esa dirección</td><td>Volumen masivo</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 10. ABRIR ══════ -->
+<div id="s-abrir" class="section">
+  <div class="section-hero" data-num="10">
+    <div class="section-tag">Operativa</div>
+    <h2>Abrir una posición — checklist de ejecución</h2>
+    <p>Cada decisión que tomás, en el orden exacto, con los nombres reales de los botones y campos de Binance Futures.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">Secuencia completa de apertura</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-marker">01</div>
+          <div class="step-content">
+            <h4>Seleccionar el par</h4>
+            <p>Clic en el nombre del par arriba a la izquierda (ej: <code>BTCUSDT</code>). Se abre un buscador. Escribís el par. Clic para seleccionar. El gráfico y el panel de orden se actualizan.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">02</div>
+          <div class="step-content">
+            <h4>Verificar Mark Price y Funding Rate</h4>
+            <p>En el header: chequeás <code>Mark Price</code> (no Last Price) y el <code>Funding Rate</code> con su countdown. Si el funding es muy alto en la dirección que querés abrir, el mercado está sobreextendido en ese sentido.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">03</div>
+          <div class="step-content">
+            <h4>Confirmar modo de margen: <span class="btn-ref">Isolated</span></h4>
+            <p>Arriba del panel de orden. Si dice <code>Cross</code>, clic → seleccionás <code>Isolated</code> → confirmar. Esto cambia para esa posición específica.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">04</div>
+          <div class="step-content">
+            <h4>Configurar apalancamiento</h4>
+            <p>Clic en el número de leverage (ej: <code>20x</code>) al lado del par. Se abre slider. Arrastrás hasta tu número (3x, 5x). Clic en <span class="btn-ref green">Confirm</span>. El leverage queda guardado para ese par.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">05</div>
+          <div class="step-content">
+            <h4>Elegir tipo de orden</h4>
+            <p>Dropdown arriba del panel: <span class="btn-ref">Limit</span> / <span class="btn-ref">Market</span> / <span class="btn-ref">Stop-Limit</span> / etc. Para entradas planificadas: <strong>Limit</strong>. Para salidas de emergencia: <strong>Market</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">06</div>
+          <div class="step-content">
+            <h4>Ingresar precio de entrada (si es Limit)</h4>
+            <p>Campo <code>Price</code>. Escribís el precio exacto donde querés que se ejecute. Podés hacer clic directamente en el precio del gráfico y se autocompleta. Verificá que sea el precio de Mark, no Last.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">07</div>
+          <div class="step-content">
+            <h4>Ingresar el tamaño</h4>
+            <p>Campo <code>Amount</code>. Escribís el nocional en USDT (calculado previamente con la fórmula de riesgo). Debajo ves el margen requerido automáticamente. Verificá que el margen no exceda el 15-20% de tu balance.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">08</div>
+          <div class="step-content">
+            <h4>Activar y configurar TP/SL</h4>
+            <p>Toggle <span class="btn-ref accent">TP/SL</span> → se abren dos campos. Campo <code>Take Profit</code>: tu precio objetivo. Campo <code>Stop Loss</code>: tu límite de pérdida. Abajo podés elegir si cada uno ejecuta como <code>Mark Price</code> o <code>Last Price</code> (usar Mark Price es más seguro).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">09</div>
+          <div class="step-content">
+            <h4>Abrir la calculadora y verificar</h4>
+            <p>Ícono 🔢 en el panel. Chequeás: Precio de liquidación (tiene que estar lejos de tu SL), PnL si toca TP, PnL si toca SL. Si todo está bien, cerrás la calculadora.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">10</div>
+          <div class="step-content">
+            <h4>Confirmar dirección y ejecutar</h4>
+            <p>Botón verde <span class="btn-ref green">Buy/Long</span> o botón rojo <span class="btn-ref red">Sell/Short</span>. Aparece un popup de confirmación con el resumen. Verificás una última vez y confirmás. La orden va al libro.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">11</div>
+          <div class="step-content">
+            <h4>Verificar en panel inferior</h4>
+            <p>Tab <span class="btn-ref">Open Orders</span> si es Limit (la orden espera). Tab <span class="btn-ref">Positions</span> cuando se ejecuta. Ahí ves: Entry Price, Mark Price, PnL, Liquidation Price, el TP/SL activo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 11. GESTIONAR ══════ -->
+<div id="s-gestionar" class="section">
+  <div class="section-hero" data-num="11">
+    <div class="section-tag">Operativa</div>
+    <h2>Gestionar y cerrar la posición</h2>
+    <p>Una vez abierta la posición, hay tres situaciones posibles y para cada una hay una decisión correcta.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">Mientras la posición está abierta — panel inferior</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-marker">📊</div>
+          <div class="step-content">
+            <h4>Lo que ves en el tab "Positions"</h4>
+            <p><strong>Symbol:</strong> par. <strong>Size:</strong> nocional. <strong>Entry Price:</strong> precio de entrada. <strong>Mark Price:</strong> precio actual. <strong>Liq. Price:</strong> precio de liquidación (el número más importante). <strong>Margin:</strong> margen bloqueado. <strong>PnL (ROE%):</strong> ganancia/pérdida actual no realizada.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">✏️</div>
+          <div class="step-content">
+            <h4>Modificar TP/SL — cómo hacerlo</h4>
+            <p>Clic en el lápiz ✏️ al lado del precio de TP o SL en la fila de tu posición. O clic derecho en la línea de TP/SL en el gráfico → <span class="btn-ref">Edit</span>. Ingresás el nuevo precio y confirmás.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">💰</div>
+          <div class="step-content">
+            <h4>Agregar margen (Add Margin)</h4>
+            <p>Clic en el número de margen en tu posición. Se abre un campo para agregar más USDT al margen de esta posición. <strong>Úsalo con cuidado:</strong> solo si tu análisis sigue siendo válido y el precio bajó temporalmente por ruido. Nunca para "no ser liquidado" cuando la tendencia claramente cambió.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Decisiones durante la posición</div>
+      <div class="decision-tree">
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">📈</div>
+            <div class="dt-question">
+              <h4>La posición va a tu favor — ¿qué hacés?</h4>
+              <p>El precio se mueve hacia tu TP. Situaciones posibles:</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label green">OPCIÓN A: Dejar correr hasta el TP</div>
+                <p>Si el TP fue bien calculado (en resistencia real con ratio 1:2+), lo más probable es que sea lo correcto. La tendencia es tu amiga. La ansiedad de cerrar antes mata tu ratio R/R.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label blue">OPCIÓN B: Mover el SL a break-even</div>
+                <p>Cuando el precio está 50-60% del camino hacia el TP, podés mover el stop-loss a tu precio de entrada. Así la posición no puede darte pérdida. Hacés clic en el lápiz del SL → ponés el precio de entrada → confirmás.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label blue">OPCIÓN C: Cierre parcial</div>
+                <p>Si el precio llegó cerca de una resistencia fuerte y el TP está más lejos: cerrás el 50% de la posición (botón <span class="btn-ref">Close Position</span> → elegís porcentaje → 50%). Asegurás ganancia y dejás correr el resto.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">📉</div>
+            <div class="dt-question">
+              <h4>La posición va en tu contra — ¿qué hacés?</h4>
+              <p>El precio se mueve hacia tu SL</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label green">OPCIÓN CORRECTA: Dejar que el SL haga su trabajo</div>
+                <p>El stop-loss fue calculado en un nivel que invalida tu análisis. Si el precio llega ahí, el setup ya no existe. Dejás que se ejecute. La pérdida pequeña es parte del plan.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label red">TRAMPA: Mover el SL más lejos</div>
+                <p>"Le doy más espacio". Esto convierte una pérdida pequeña en una pérdida grande. Solo hacé esto si hay una razón técnica genuina (se formó un nuevo soporte más abajo), no por miedo a perder.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label red">TRAMPA: Averaging down (agregar a una posición perdedora)</div>
+                <p>Comprás más mientras el precio baja porque "ahora está más barato". Estás aumentando tu exposición a un trade que ya está mal. Esto es una de las causas más comunes de cuentas liquidadas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Cómo cerrar manualmente</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-marker">✕</div>
+          <div class="step-content">
+            <h4>Cierre total inmediato</h4>
+            <p>En el panel inferior → tu posición → botón <span class="btn-ref red">Close</span> → se abre popup. Elegís <span class="btn-ref">Market</span> (cierre inmediato) o <span class="btn-ref">Limit</span> (al precio que decís). Para salidas rápidas, <strong>Market</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">½</div>
+          <div class="step-content">
+            <h4>Cierre parcial</h4>
+            <p>Misma ruta → en el popup, campo <code>Close by</code> → ponés el porcentaje o el USDT que querés cerrar → confirmás. El resto de la posición sigue activa con el TP/SL original.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">🔄</div>
+          <div class="step-content">
+            <h4>Cancelar órdenes pendientes</h4>
+            <p>Tab <span class="btn-ref">Open Orders</span> → botón <span class="btn-ref red">Cancel</span> al lado de la orden. O <span class="btn-ref red">Cancel All</span> para cancelar todas. Las órdenes de TP/SL vinculadas a posiciones abiertas se gestionan diferente (desde la fila de la posición).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 12. RIESGO ══════ -->
+<div id="s-riesgo" class="section">
+  <div class="section-hero" data-num="12">
+    <div class="section-tag">Operativa</div>
+    <h2>Gestión de riesgo — las reglas que no se rompen</h2>
+    <p>Podés tener una mala estrategia y sobrevivir con buena gestión de riesgo. No podés tener buena estrategia y sobrevivir con mala gestión de riesgo.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">Las 4 reglas fijas</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-marker">R1</div>
+          <div class="step-content">
+            <h4>Máximo 1-2% del capital en riesgo por trade</h4>
+            <p>Con $300: arriesgás máximo $3-$6 por operación. No importa qué tan seguro estés de la dirección. Esta regla permite perder 30 trades seguidos y seguir vivo.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">R2</div>
+          <div class="step-content">
+            <h4>Stop-loss siempre, antes de entrar, nunca se mueve en tu contra</h4>
+            <p>Configurado en el TP/SL toggle antes de confirmar la orden. Si no hay stop-loss, no hay trade. Punto.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">R3</div>
+          <div class="step-content">
+            <h4>Ratio riesgo/recompensa mínimo 1:1.5, ideal 1:2 o más</h4>
+            <p>Si tu stop está $300 lejos, tu take profit tiene que estar al menos $450 lejos. Así podés ganar 1 de cada 3 trades y seguir siendo rentable matemáticamente.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">R4</div>
+          <div class="step-content">
+            <h4>Máximo 3 posiciones abiertas simultáneas</h4>
+            <p>Más posiciones = más atención requerida = más errores. Al principio, máximo 1 posición a la vez. Cuando tengas experiencia, máximo 2-3.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Circuit breakers — cuándo parar el día</div>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Evento</th><th>Acción</th><th>Por qué</th></tr>
+          <tr><td class="r">Perdiste 3% del capital en el día</td><td class="hi">Cerrá todo, salí</td><td>El mercado no está en tu favor hoy. Mañana es otro día.</td></tr>
+          <tr><td class="r">Perdiste 3 trades seguidos</td><td class="hi">Pausa de 2 horas mínimo</td><td>Posible sesgo emocional o lectura incorrecta del mercado.</td></tr>
+          <tr><td class="y">Noticias de alto impacto en 30 min</td><td class="hi">No abrir nuevas posiciones</td><td>Volatilidad irracional puede activar tu SL y revertir en segundos.</td></tr>
+          <tr><td class="r">Estás ansioso, enojado o apurado</td><td class="hi">No operar</td><td>El estado emocional es el predictor más fuerte de errores de trading.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">El diario de trades — obligatorio</div>
+      <div class="card accent-left">
+        <p>Para cada trade, anotás: <strong>Fecha, Par, Dirección, Entry, SL, TP, Resultado (USDT), Motivo de entrada, Motivo de salida, Emoción al entrar, Emoción al salir.</strong></p>
+        <p style="margin-top:8px;">Después de 20-30 trades, revisás y encontrás: qué setups te dan más winrate, en qué horarios operás mejor, si cerrás los TP antes de tiempo, si movés el SL cuando no deberías. Sin datos, no podés mejorar.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 13. CHECKLIST ══════ -->
+<div id="s-checklist" class="section">
+  <div class="section-hero" data-num="13">
+    <div class="section-tag">Referencia</div>
+    <h2>Checklist pre-trade</h2>
+    <p>Ejecutás esto antes de cada posición. Si algún ítem no está marcado, no abrís el trade.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">Análisis previo</div>
+      <ul class="cl" id="cl1">
+        <li onclick="ck(this,1)"><div class="cb"></div><span>Revisé la tendencia en 4H (alcista, bajista o lateral)</span></li>
+        <li onclick="ck(this,1)"><div class="cb"></div><span>La dirección que voy a operar es consistente con esa tendencia</span></li>
+        <li onclick="ck(this,1)"><div class="cb"></div><span>Identifiqué una zona de soporte o resistencia relevante</span></li>
+        <li onclick="ck(this,1)"><div class="cb"></div><span>Tengo al menos 2-3 confluencias que justifican la entrada</span></li>
+        <li onclick="ck(this,1)"><div class="cb"></div><span>No hay noticias macroeconómicas importantes en la próxima hora (chequeé el calendario)</span></li>
+        <li onclick="ck(this,1)"><div class="cb"></div><span>El Funding Rate no está extremadamente en mi contra</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Configuración de la orden</div>
+      <ul class="cl" id="cl2">
+        <li onclick="ck(this,2)"><div class="cb"></div><span>El modo de margen está en <strong>Isolated</strong></span></li>
+        <li onclick="ck(this,2)"><div class="cb"></div><span>El apalancamiento está en 5x o menos</span></li>
+        <li onclick="ck(this,2)"><div class="cb"></div><span>Calculé el tamaño de posición correctamente (1-2% riesgo)</span></li>
+        <li onclick="ck(this,2)"><div class="cb"></div><span>El Stop-Loss está definido en un nivel técnico válido</span></li>
+        <li onclick="ck(this,2)"><div class="cb"></div><span>El Take Profit está definido en una resistencia/soporte real</span></li>
+        <li onclick="ck(this,2)"><div class="cb"></div><span>El ratio riesgo/recompensa es al menos 1:1.5</span></li>
+        <li onclick="ck(this,2)"><div class="cb"></div><span>El precio de liquidación está lejos del stop-loss (al menos 2x)</span></li>
+        <li onclick="ck(this,2)"><div class="cb"></div><span>Cargué TP y SL en el toggle antes de confirmar</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Estado mental</div>
+      <ul class="cl" id="cl3">
+        <li onclick="ck(this,3)"><div class="cb"></div><span>No estoy operando para "recuperar" pérdidas de trades anteriores</span></li>
+        <li onclick="ck(this,3)"><div class="cb"></div><span>No entro por FOMO (el precio subió/bajó mucho y quiero subirme)</span></li>
+        <li onclick="ck(this,3)"><div class="cb"></div><span>No perdí más del 3% del capital hoy</span></li>
+        <li onclick="ck(this,3)"><div class="cb"></div><span>Estoy tranquilo y puedo aceptar que este trade puede perderse</span></li>
+      </ul>
+    </div>
+
+    <div id="cl-progress-wrap" style="margin-top:16px;">
+      <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:8px;">
+        <span>Progreso total</span>
+        <span id="cl-count">0 / 18</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="cl-fill" style="width:0%"></div></div>
+      <div id="cl-go" style="display:none;margin-top:12px;" class="callout tip">
+        <div class="callout-icon">✓</div>
+        <div><b>Todo chequeado.</b> Ejecutá con convicción y dejá que el trade se desarrolle. No lo toques hasta que llegue al TP, al SL, o hasta que la situación técnica cambie radicalmente.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ 14. ERRORES ══════ -->
+<div id="s-errores" class="section">
+  <div class="section-hero" data-num="14">
+    <div class="section-tag">Referencia</div>
+    <h2>Errores más comunes — y cómo evitarlos</h2>
+    <p>Los patrones de error se repiten. Conocerlos de antemano es la diferencia entre aprenderlos con dinero o aprenderlos gratis.</p>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">Los 10 errores que te van a tentar</div>
+      <div class="decision-tree">
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">🎰</div>
+            <div class="dt-question">
+              <h4>Error 1: FOMO — entrar cuando ya subió mucho</h4>
+              <p>"BTC subió 5% en 2 horas, tengo que entrar ahora"</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label red">POR QUÉ PASA</div>
+                <p>El movimiento que ya pasó es visible y se siente "seguro". Pero estás comprando en el punto de mayor euforia, justamente cuando los traders experimentados están vendiendo.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label green">SOLUCIÓN</div>
+                <p>Si perdiste el movimiento, lo dejás ir. El mercado siempre da otra oportunidad. La disciplina de esperar el próximo setup correcto es más valiosa que entrar en cualquier movimiento.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">🔁</div>
+            <div class="dt-question">
+              <h4>Error 2: Revenge trading — recuperar la pérdida inmediatamente</h4>
+              <p>"Perdí $20, tengo que recuperarlos en el siguiente trade"</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label red">POR QUÉ DESTRUYE</div>
+                <p>En este estado emocional, aumentás el tamaño de la posición, ignorás el análisis, ignorás el stop-loss. La mayoría de las cuentas quemadas siguen este patrón: una pérdida normal → revenge trade sin plan → pérdida masiva.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label green">REGLA</div>
+                <p>Después de una pérdida, pausa mínima de 30 minutos. Después de dos pérdidas seguidas, cerrás el día. La pérdida es parte del costo de operar, no una injusticia a corregir.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">📏</div>
+            <div class="dt-question">
+              <h4>Error 3: Mover el stop-loss en tu contra</h4>
+              <p>"El precio casi llegó a mi SL, le doy un poco más de espacio"</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label red">EL PROBLEMA</div>
+                <p>El stop-loss fue puesto en un nivel técnico específico. Si el precio llega ahí, el análisis original ya no es válido. Moverlo más lejos no es "dar espacio" — es negar la realidad del mercado y arriesgar más.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label green">LO ÚNICO PERMITIDO</div>
+                <p>Mover el SL a favor (trailing stop manual): cuando el precio ya fue a tu favor 50%+ del camino, movés el SL a break-even. Solo movimientos en tu favor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">⏰</div>
+            <div class="dt-question">
+              <h4>Error 4: Cerrar el TP demasiado temprano</h4>
+              <p>"Ya gané $15, mejor aseguro antes de que revierta"</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label red">EL IMPACTO</div>
+                <p>Si cerrás el TP al 40% del camino, tu ratio real es 1:0.8 aunque planificaste 1:2. Necesitás acertar el 60% de los trades para ser rentable, en lugar del 33%. Un trade ganador al 40% del TP es un trade parcialmente perdido.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label green">SOLUCIÓN</div>
+                <p>Planeá cierre parcial desde el inicio (ej: cerrás 50% en un TP intermedio, dejás el resto al TP final). Así aprovechás y no cerrás por ansiedad. Tené las órdenes configuradas, no te quedes mirando el PnL.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dt-node">
+          <div class="dt-header" onclick="toggleDT(this)">
+            <div class="dt-icon">💣</div>
+            <div class="dt-question">
+              <h4>Error 5: Operar sin stop-loss porque "lo voy a ver"</h4>
+              <p>"Pongo el stop mental, estoy mirando la pantalla"</p>
+            </div>
+            <div class="dt-arrow">▶</div>
+          </div>
+          <div class="dt-body">
+            <div class="dt-options">
+              <div class="dt-option">
+                <div class="opt-label red">POR QUÉ FALLA SIEMPRE</div>
+                <p>Cuando el precio llega al nivel de tu "stop mental", la emoción toma el control: "espero un poco más". Sin una orden ejecutada automáticamente, el 90% de los traders no cierran a tiempo. Además, en crashs o pumps rápidos, no tenés tiempo de reaccionar.</p>
+              </div>
+              <div class="dt-option">
+                <div class="opt-label green">REGLA SIN EXCEPCIONES</div>
+                <p>Stop-Loss en la plataforma, siempre, antes de que el trade se ejecute. Si no podés poner stop-loss, no abrís el trade.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Errores técnicos específicos de Binance</div>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Error</th><th>Cómo ocurre</th><th>Prevención</th></tr>
+          <tr><td class="r">Liquidación inesperada</td><td>Leverage muy alto, liquidation price cerca del SL</td><td class="g">Calculá siempre el liq. price antes de confirmar</td></tr>
+          <tr><td class="r">Orden no ejecutada</td><td>Stop-Limit, el precio pasó el límite rápido</td><td class="g">Usá Stop-Market para stops de protección</td></tr>
+          <tr><td class="r">Modo Cross por error</td><td>Binance lo pone por default</td><td class="g">Verificá Isolated en cada operación nueva</td></tr>
+          <tr><td class="r">TP/SL ejecutado por Mark Price</td><td>Spike breve del Mark Price toca el SL y lo ejecuta</td><td class="g">Poné el SL con algo de colchón (0.1-0.2%) extra</td></tr>
+          <tr><td class="r">Funding rate acumulado</td><td>Mantenés una posición muchos días</td><td class="g">Calculá el costo del funding para holds largos</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</main><!-- end .main -->
+</div><!-- end .app -->
+
+<script>
+// ─── NAV ───
+function nav(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.mobile-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  // sidebar
+  const sideItems = document.querySelectorAll('.nav-item');
+  sideItems.forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(id)) {
+      b.classList.add('active');
+    }
+  });
+
+  // mobile
+  const mobileItems = document.querySelectorAll('.mobile-tab');
+  mobileItems.forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(id)) {
+      b.classList.add('active');
+    }
+  });
+
+  // scroll main to top
+  document.querySelector('.main').scrollTop = 0;
+}
+
+// ─── DECISION TREE ───
+function toggleDT(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  header.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+// ─── SCENARIO ───
+function toggleScenario(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  header.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+// ─── CHECKLIST ───
+const clTotals = {1: 6, 2: 8, 3: 4};
+const clDone = {1: 0, 2: 0, 3: 0};
+
+function ck(li, group) {
+  const wasDone = li.classList.contains('done');
+  li.classList.toggle('done');
+  const cb = li.querySelector('.cb');
+  cb.textContent = li.classList.contains('done') ? '✓' : '';
+  clDone[group] = li.classList.contains('done') ? clDone[group] + 1 : clDone[group] - 1;
+  updateCLProgress();
+}
+
+function updateCLProgress() {
+  const total = 18;
+  const done = clDone[1] + clDone[2] + clDone[3];
+  document.getElementById('cl-count').textContent = done + ' / ' + total;
+  document.getElementById('cl-fill').style.width = (done / total * 100) + '%';
+  document.getElementById('cl-go').style.display = done === total ? 'flex' : 'none';
+}
+</script>
+</body>
+</html>
